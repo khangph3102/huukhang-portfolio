@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phùng Hữu Khang - CV (3D Character Modeler | Graphic &amp; Motion Designer)</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    :root {
+      --navy: #183d78;
+      --blue: #2564ad;
+      --text: #252b36;
+      --muted: #5b667a;
+      --line: #d4dce7;
+      --skill-line: #b8c5d6;
+      --tint: #eef3fa;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      background: #e9eef5;
+      color: var(--text);
+      font-family: "Work Sans", "Segoe UI", Arial, sans-serif;
+      font-size: 9.1pt;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .page {
+      width: 210mm;
+      height: 297mm;
+      margin: 18px auto;
+      padding: 15mm 16mm 14mm;
+      background: #ffffff;
+      box-shadow: 0 12px 34px rgba(15, 25, 45, 0.14);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* HEADER */
+    .cv-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1.5px solid var(--line);
+      margin-bottom: 18px;
+    }
+
+    .cv-header__main {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .cv-header__name {
+      margin: 0 0 3px;
+      font-size: 21pt;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      line-height: 1.12;
+      color: var(--navy);
+      text-transform: uppercase;
+    }
+
+    .cv-header__role {
+      margin: 0 0 10px;
+      font-size: 10.2pt;
+      font-weight: 600;
+      color: var(--blue);
+      letter-spacing: 0.01em;
+    }
+
+    .cv-contact {
+      display: grid;
+      grid-template-columns: auto auto;
+      justify-content: start;
+      gap: 5px 24px;
+      font-size: 8.4pt;
+      color: #3d4757;
+    }
+
+    .cv-contact__item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .cv-contact__item svg {
+      width: 11.5px;
+      height: 11.5px;
+      color: var(--blue);
+      flex-shrink: 0;
+    }
+
+    .cv-contact__link:hover {
+      color: var(--blue);
+    }
+
+    .cv-avatar-wrap {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid var(--line);
+      flex-shrink: 0;
+      background: var(--tint);
+    }
+
+    .cv-avatar {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 15%;
+      display: block;
+    }
+
+    /* TWO-COLUMN BODY */
+    .cv-grid {
+      display: grid;
+      grid-template-columns: 32.5% 1fr;
+      column-gap: 26px;
+      align-items: start;
+      flex: 1 1 auto;
+    }
+
+    .cv-col-left {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .cv-col-right {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    /* SECTION HEADINGS */
+    .sec-title {
+      margin: 0 0 9px;
+      padding-bottom: 4px;
+      border-bottom: 1.5px solid var(--line);
+      font-size: 9.4pt;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--navy);
+    }
+
+    .prose {
+      margin: 0;
+      font-size: 8.75pt;
+      line-height: 1.56;
+      color: var(--text);
+    }
+
+    /* KEY ACHIEVEMENT IN LEFT SIDEBAR */
+    .ach-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .ach-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--tint);
+      border: 1px solid #d5e1f2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .ach-icon svg {
+      width: 13px;
+      height: 13px;
+      color: var(--blue);
+    }
+
+    .ach-card__body {
+      min-width: 0;
+    }
+
+    .ach-card__title {
+      margin: 0 0 2px;
+      font-size: 8.85pt;
+      font-weight: 600;
+      color: var(--navy);
+      line-height: 1.3;
+    }
+
+    .ach-card__sub {
+      margin: 0;
+      font-size: 8.3pt;
+      color: var(--muted);
+      line-height: 1.44;
+    }
+
+    /* LANGUAGES */
+    .lang-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .lang-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 8.7pt;
+      padding-bottom: 5px;
+      border-bottom: 1px dashed #e2e8f0;
+    }
+
+    .lang-row:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .lang-name {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .lang-level {
+      font-size: 8.2pt;
+      color: var(--muted);
+      text-align: right;
+    }
+
+    /* EXPERIENCE */
+    .exp-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .exp-item {
+      padding-bottom: 8px;
+      border-bottom: 1px dashed #e3eaf2;
+    }
+
+    .exp-item:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .exp-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 2px;
+    }
+
+    .exp-role {
+      margin: 0;
+      font-size: 9.75pt;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.28;
+    }
+
+    .exp-period {
+      font-size: 8.15pt;
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .exp-org-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px 10px;
+      margin-bottom: 4px;
+    }
+
+    .exp-org {
+      font-size: 8.75pt;
+      font-weight: 600;
+      color: var(--blue);
+    }
+
+    .exp-loc {
+      font-size: 8pt;
+      color: var(--muted);
+    }
+
+    .exp-bullets {
+      margin: 0;
+      padding-left: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 2.5px;
+    }
+
+    .exp-bullets li {
+      font-size: 8.6pt;
+      line-height: 1.47;
+      color: var(--text);
+    }
+
+    /* SKILLS (Minimalist flat underline labels with official software icons - zero sliders) */
+    .skills-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px 18px;
+    }
+
+    .skill-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 8.6pt;
+      font-weight: 600;
+      color: var(--text);
+      padding: 2px 2px 4px;
+      border-bottom: 1.5px solid var(--skill-line);
+      white-space: nowrap;
+    }
+
+    .skill-icon {
+      width: 15px;
+      height: 15px;
+      border-radius: 3px;
+      object-fit: contain;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    /* EDUCATION */
+    .edu-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .edu-item {
+      padding-bottom: 7px;
+      border-bottom: 1px dashed #e3eaf2;
+    }
+
+    .edu-item:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .edu-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 2px;
+    }
+
+    .edu-major {
+      margin: 0;
+      font-size: 9.5pt;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .edu-school-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 4px 12px;
+    }
+
+    .edu-school {
+      margin: 0;
+      font-size: 8.75pt;
+      font-weight: 600;
+      color: var(--blue);
+    }
+
+    .edu-loc {
+      font-size: 8pt;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    /* CERTIFICATIONS (2 symmetrical columns) */
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 20px;
+    }
+
+    .cert-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .cert-title {
+      margin: 0;
+      font-size: 8.65pt;
+      font-weight: 600;
+      color: var(--blue);
+      line-height: 1.32;
+    }
+
+    .cert-sub {
+      margin: 0;
+      font-size: 8.05pt;
+      color: var(--muted);
+      line-height: 1.36;
+    }
+
+    @media print {
+      html,
+      body {
+        background: #ffffff;
+      }
+
+      .page {
+        margin: 0;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <!-- HEADER -->
+    <header class="cv-header">
+      <div class="cv-header__main">
+        <h1 class="cv-header__name">PHÙNG HỮU KHANG</h1>
+        <p class="cv-header__role">3D Character Modeler &nbsp;|&nbsp; Graphic &amp; Motion Designer</p>
+
+        <div class="cv-contact">
+          <span class="cv-contact__item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+            </svg>
+            <span>+84 909 938 134</span>
+          </span>
+
+          <a class="cv-contact__item cv-contact__link" href="mailto:khangph3102@gmail.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2" />
+              <path d="m3 7 9 6 9-6" />
+            </svg>
+            <span>khangph3102@gmail.com</span>
+          </a>
+
+          <a class="cv-contact__item cv-contact__link" href="https://huukhang.artstation.com/">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M2 12h20" />
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+            </svg>
+            <span>huukhang.artstation.com</span>
+          </a>
+
+          <span class="cv-contact__item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+            <span>Thu Duc, Ho Chi Minh City, Vietnam</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="cv-avatar-wrap">
+        <img src="../assets/profile/avatar.jpg" alt="Phùng Hữu Khang portrait" class="cv-avatar" />
+      </div>
+    </header>
+
+    <!-- TWO-COLUMN BODY -->
+    <div class="cv-grid">
+      <!-- LEFT SIDEBAR -->
+      <aside class="cv-col-left">
+        <section>
+          <h2 class="sec-title">Career Objective</h2>
+          <p class="prose">
+            Advancing toward a specialized <strong>3D Character Modeler</strong> role to sharpen anatomical sculpting, game-ready retopology, and lookdev capabilities while contributing to larger-scale studio projects.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="sec-title">Summary</h2>
+          <p class="prose">
+            Graphic and Motion Designer with agency experience producing Amazon product listings and After Effects video advertisements for German e-commerce clients. While my day-to-day company work centers on 2D graphics and motion, I am deeply passionate about 3D character art and actively build my modeling, texturing, and lookdev workflow through freelance game work and personal studies.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="sec-title">Key Achievement</h2>
+          <div class="ach-card">
+            <span class="ach-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="8" r="6" />
+                <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />
+              </svg>
+            </span>
+            <div class="ach-card__body">
+              <h3 class="ach-card__title">Second Prize - Intel Creative Fest 2023</h3>
+              <p class="ach-card__sub">Awarded for digital painting “Trốn tìm” (September 2023).</p>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="sec-title">Languages</h2>
+          <div class="lang-list">
+            <div class="lang-row">
+              <span class="lang-name">Vietnamese</span>
+              <span class="lang-level">Native</span>
+            </div>
+            <div class="lang-row">
+              <span class="lang-name">English</span>
+              <span class="lang-level">Proficient (IELTS 7.0, 2022)</span>
+            </div>
+          </div>
+        </section>
+      </aside>
+
+      <!-- RIGHT MAIN COLUMN -->
+      <div class="cv-col-right">
+        <section>
+          <h2 class="sec-title">Experience</h2>
+          <div class="exp-list">
+            <article class="exp-item">
+              <div class="exp-top">
+                <h3 class="exp-role">Freelance 3D Character Artist</h3>
+                <span class="exp-period">2026</span>
+              </div>
+              <div class="exp-org-row">
+                <span class="exp-org">External Game Project (Unpublished)</span>
+                <span class="exp-loc">• Remote / Freelance</span>
+              </div>
+              <ul class="exp-bullets">
+                <li>Sculpted, retopologized, and textured game-ready 3D character assets, anatomy, outfits, and real-time hair cards.</li>
+                <li>Delivered clean game topology, packed UV layouts, PBR material sets, and lookdev passes (ZBrush, 3ds Max, Maya XGen, Substance Painter, Marmoset Toolbag).</li>
+              </ul>
+            </article>
+
+            <article class="exp-item">
+              <div class="exp-top">
+                <h3 class="exp-role">Graphic Designer / Video &amp; Motion Designer</h3>
+                <span class="exp-period">2024 – Present</span>
+              </div>
+              <div class="exp-org-row">
+                <span class="exp-org">DH Ventures Vietnam</span>
+                <span class="exp-loc">• Ho Chi Minh City</span>
+              </div>
+              <ul class="exp-bullets">
+                <li>Designed <strong>Amazon product listings</strong>, infographics, and commercial key visuals tailored for <strong>German e-commerce clients</strong>.</li>
+                <li>Produced and animated commercial <strong>video advertisements</strong> in <strong>After Effects</strong> and Photoshop for digital marketing campaigns.</li>
+              </ul>
+            </article>
+
+            <article class="exp-item">
+              <div class="exp-top">
+                <h3 class="exp-role">Graphic Designer / Illustrator</h3>
+                <span class="exp-period">2023</span>
+              </div>
+              <div class="exp-org-row">
+                <span class="exp-org">A Lone Lost Soul - Indie Short Film Project</span>
+              </div>
+              <ul class="exp-bullets">
+                <li>Created the main <strong>key visual</strong> illustration and promotional graphic assets for an independent short film.</li>
+              </ul>
+            </article>
+
+            <article class="exp-item">
+              <div class="exp-top">
+                <h3 class="exp-role">Graphic Designer</h3>
+                <span class="exp-period">2021 – 2023</span>
+              </div>
+              <div class="exp-org-row">
+                <span class="exp-org">VNNext Academy</span>
+                <span class="exp-loc">• Ho Chi Minh City</span>
+              </div>
+              <ul class="exp-bullets">
+                <li>Taught the Adobe Creative Suite - including <strong>Photoshop, Illustrator, and After Effects</strong> - while supporting studio design deliverables.</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="sec-title">Software &amp; Skills</h2>
+          <div class="skills-wrap">
+            <span class="skill-item">
+              <img src="../assets/icons/3dsmax.jpg" alt="3ds Max" class="skill-icon" />
+              <span>3ds Max</span>
+            </span>
+            <span class="skill-item">
+              <img src="../assets/icons/zbrush.svg" alt="ZBrush" class="skill-icon" />
+              <span>ZBrush</span>
+            </span>
+            <span class="skill-item">
+              <img src="../assets/icons/maya.jpg" alt="Maya" class="skill-icon" />
+              <span>Maya (XGen)</span>
+            </span>
+            <span class="skill-item">
+              <img src="../assets/icons/blender.svg" alt="Blender" class="skill-icon" />
+              <span>Blender</span>
+            </span>
+            <span class="skill-item">
+              <img src="../assets/icons/substance.svg" alt="Substance Painter" class="skill-icon" />
+              <span>Substance Painter</span>
+            </span>
+            <span class="skill-item">
+              <img src="../assets/icons/rizomuv.png" alt="RizomUV" class="skill-icon" />
+              <span>RizomUV</span>
+            </span>
+            <span class="skill-item">
+              <img src="../assets/icons/marmoset.png" alt="Marmoset Toolbag" class="skill-icon" />
+              <span>Marmoset Toolbag</span>
+            </span>
+            <span class="skill-item">
+              <img src="../assets/icons/photoshop.svg" alt="Adobe Photoshop" class="skill-icon" />
+              <span>Adobe Photoshop</span>
+            </span>
+            <span class="skill-item">
+              <img src="../assets/icons/aftereffects.svg" alt="After Effects" class="skill-icon" />
+              <span>After Effects</span>
+            </span>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="sec-title">Education</h2>
+          <div class="edu-list">
+            <div class="edu-item">
+              <div class="edu-top">
+                <h3 class="edu-major">Major: Graphic Design</h3>
+                <span class="exp-period">2020 – 2024</span>
+              </div>
+              <div class="edu-school-row">
+                <p class="edu-school">Ho Chi Minh City University of Technology and Education (HCMUTE)</p>
+                <span class="edu-loc">Ho Chi Minh City</span>
+              </div>
+            </div>
+
+            <div class="edu-item">
+              <div class="edu-top">
+                <h3 class="edu-major">Gia Định High School</h3>
+                <span class="exp-period">2017 – 2020</span>
+              </div>
+              <div class="edu-school-row">
+                <span class="edu-loc">Ho Chi Minh City</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="sec-title">Certifications</h2>
+          <div class="cert-grid">
+            <div class="cert-item">
+              <h3 class="cert-title">Visual Design using Adobe Photoshop</h3>
+              <p class="cert-sub">Adobe Certification • 09/2022</p>
+            </div>
+            <div class="cert-item">
+              <h3 class="cert-title">Graphic Design &amp; Illustration using Adobe Illustrator</h3>
+              <p class="cert-sub">Adobe Certification • 09/2022</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
